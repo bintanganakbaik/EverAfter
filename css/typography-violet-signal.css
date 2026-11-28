@@ -1,10 +1,14 @@
-/* EVERAFTER v2.0 — TYPOGRAPHY (satu-satunya lapisan tipografi)
-   Fraunces = editorial, Space Grotesk = antarmuka, Caveat = anotasi tangan (hemat). */
+/* EVERAFTER — VIOLET SIGNAL TYPOGRAPHY (versi asli dipulihkan)
+   Fraunces = editorial, Space Grotesk = antarmuka, IBM Plex Mono = label teknis.
+   Satu-satunya lapisan tipografi; style.css tidak mengatur font-family. */
+
 :root {
     --font-display: 'Fraunces', Georgia, serif;
     --font-body: 'Space Grotesk', system-ui, sans-serif;
-    --font-hand: 'Caveat', 'Bradley Hand', cursive;
+    --font-interface: 'Space Grotesk', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+    --type-display-tight: -.045em;
+    --type-label-tracking: .075em;
 }
 
 body,
@@ -12,92 +16,148 @@ button,
 input,
 textarea,
 select {
-    font-family: var(--font-body)
+    font-family: var(--font-interface)
 }
 
 body {
     font-optical-sizing: auto;
-    letter-spacing: -.005em
+    font-weight: 400;
+    letter-spacing: -.008em
 }
 
+/* Serif editorial: judul, surat, kutipan, nama kapsul */
 h1,
 h2,
 h3,
 h4,
 .serif,
-.logo,
 .hero p,
+.logo,
 .capsule-card h3,
 .timeline-item strong,
 .tl-year,
 .letter-content,
 .final-message,
 .song-row strong,
-.tn-input,
+.then-now-grid .tn-input,
+#create-songs input[id^='song-reason'],
+#create-title,
 .ea-memory-letter blockquote,
-.ea-memory-closing {
-    font-family: var(--font-display);
-    font-optical-sizing: auto
+.ea-memory-closing,
+.ea-unforgotten-intro p,
+.ea-unforgotten-mark,
+.ea-create-seal,
+.tl-stat b,
+.ea-unforgotten-count>span {
+    font-family: var(--font-display)
 }
 
 h1,
 h2,
 h3 {
-    font-weight: 600;
-    letter-spacing: -.035em;
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: var(--type-display-tight);
     text-wrap: pretty
 }
 
-.hero h1 {
-    font-weight: 600;
-    letter-spacing: -.05em;
-    text-wrap: balance
-}
-
 .logo {
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -.04em
 }
 
-.hero p,
-.final-message,
-.ea-memory-closing,
-.song-reason {
+.hero h1 {
+    font-weight: 500;
+    letter-spacing: -.052em;
+    line-height: .94;
+    text-wrap: balance
+}
+
+.hero p {
     font-weight: 400;
-    letter-spacing: -.015em
+    letter-spacing: -.02em
 }
 
-/* anotasi tangan: hanya untuk catatan kecil */
-.ea-eyebrow,
-.header-action p.text-muted,
+.timeline-item strong {
+    font-weight: 500
+}
+
+/* Mono: tanda tangan visual untuk label, status, tanggal, angka */
+.card-status,
 .countdown,
-.profile-widget,
-.ea-image-help,
+.timeline-date,
+.cd-num,
 .cd-label,
-.tn-label {
-    font-family: var(--font-hand);
-    font-size: 1.2em;
-    font-weight: 600;
-    letter-spacing: 0
-}
-
-.countdown {
-    font-size: 1.15rem
-}
-
-/* mono hanya untuk angka */
-.cd-num {
+.reading-meta,
+.tl-status,
+.tl-meta,
+.tl-stat span,
+.tn-label,
+.ea-eyebrow,
+.ea-memory-label,
+.ea-memory-number,
+.ea-memory-date,
+.ea-empty-index,
+.ea-index-number,
+.profile-widget,
+.demo-widget strong,
+.ea-create-seal small,
+.ea-image-help {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums
 }
 
-.card-status {
-    font-family: var(--font-body);
-    letter-spacing: .01em
+.card-status,
+.cd-label,
+.tl-status,
+.ea-eyebrow,
+.ea-memory-label,
+.tn-label {
+    letter-spacing: var(--type-label-tracking);
+    text-transform: uppercase
 }
 
+.card-status,
+.tl-status,
+.ea-eyebrow,
+.cd-label,
+.tn-label,
+.ea-memory-label {
+    font-size: .74rem
+}
+
+.countdown,
+.timeline-date,
+.tl-meta,
+.reading-meta {
+    font-size: .82rem
+}
+
+.timeline-date {
+    font-weight: 500
+}
+
+.cd-num {
+    font-weight: 500
+}
+
+.profile-widget {
+    font-size: .8rem;
+    letter-spacing: 0
+}
+
+.header-action p.text-muted {
+    font-family: var(--font-mono);
+    font-size: .85rem;
+    letter-spacing: .02em
+}
+
+/* Kontrol tetap tajam dan mudah dibaca */
 .btn,
-.nav-link {
+.nav-link,
+label,
+.input-group label {
+    font-family: var(--font-interface);
     letter-spacing: -.01em
 }
 
@@ -106,9 +166,4 @@ h3 {
         letter-spacing: -.045em;
         line-height: .98
     }
-}
-
-.timeline-date {
-    font-family: var(--font-hand);
-    font-weight: 600
 }
