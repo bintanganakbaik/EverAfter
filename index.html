@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/typography-violet-signal.css">
@@ -40,7 +40,7 @@
                 <div class="hero">
                     <img src="https://bintanganakbaik.github.io/EverAfter/assets/images/logo.png" alt="Logo"
                         class="mid-logo">
-                    <h1>Write something now .<br>Seal it . Let time reveal it .</h1>
+                    <h1>Write something now.<br>Seal it. Let time reveal it.</h1>
                     <p>“Some things are meant to find you later.”</p>
                     <button class="btn btn-primary hero-cta" onclick="app.navigateTo('view-create')">CREATE
                         CAPSULE</button>
@@ -120,9 +120,17 @@
                     <p class="text-muted mb-4">Export your capsules to a JSON file to back them up, or import an
                         existing backup.</p>
                     <div class="btn-row">
-                        <button class="btn btn-outline" onclick="app.exportData()">📥 Export Backup</button>
-                        <button class="btn btn-outline" onclick="document.getElementById('import-file').click()">📤
-                            Import Backup</button>
+                        <button class="btn btn-outline" onclick="app.exportData()"><svg class="ui-icon" width="18"
+                                height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+                            </svg> Export Backup</button>
+                        <button class="btn btn-outline" onclick="document.getElementById('import-file').click()"><svg
+                                class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                aria-hidden="true">
+                                <path d="M12 20V9M7 14l5-5 5 5M5 4h14" />
+                            </svg> Import Backup</button>
                         <input type="file" id="import-file" accept=".json" class="hidden"
                             onchange="app.importData(event)">
                     </div>
@@ -140,7 +148,7 @@
                     </div>
                     <div class="input-group">
                         <label>Support and Idea</label>
-                        <p>Ardan Fardian Yusuf, Reshad Nabil &amp; Muhammad Ardiansyah</p>
+                        <p>Reshad Nabil &amp; Muhammad Ardiansyah</p>
                     </div>
                     <div class="input-group">
                         <label>Note</label>
@@ -277,7 +285,12 @@
                     </div>
 
                     <div class="text-center mt-4 mb-4">
-                        <button type="submit" class="btn btn-primary seal-cta">SEAL CAPSULE 🔒</button>
+                        <button type="submit" class="btn btn-primary seal-cta">SEAL CAPSULE <svg class="ui-icon"
+                                width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 11V8a5 5 0 0 1 10 0v3" />
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                            </svg></button>
                     </div>
                 </form>
             </section>
@@ -286,7 +299,12 @@
                 <button class="btn btn-outline mb-4" onclick="app.backFromCapsule()">← Back</button>
                 <div id="capsule-container" class="capsule-reading-view">
                     <div id="capsule-locked-content" class="locked-view-center">
-                        <div class="lock-icon">🔒</div>
+                        <div class="lock-icon"><svg class="ui-icon" width="34" height="34" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 11V8a5 5 0 0 1 10 0v3" />
+                                <rect x="5" y="11" width="14" height="10" rx="2" />
+                            </svg></div>
                         <h2 class="serif" id="locked-title">Title</h2>
                         <p class="text-muted mt-4">Created: <span id="locked-created"></span></p>
                         <div class="huge-countdown">
