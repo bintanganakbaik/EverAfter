@@ -2,6 +2,17 @@
 
 const LIST_VIEWS = ['view-dashboard', 'view-archive', 'view-timeline'];
 
+// Ikon garis (SVG inline, mengikuti warna teks) sebagai pengganti emoji.
+const ICON = {
+    lock: '<path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/>',
+    unlock: '<path d="M7 11V8a5 5 0 0 1 9.5-2.2"/><rect x="5" y="11" width="14" height="10" rx="2"/>',
+    alert: '<path d="M12 4 3 20h18L12 4Z"/><path d="M12 10v4M12 17.5v.5"/>',
+    heart: '<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10Z"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+};
+const iconSVG = (name, size = 16) =>
+    `<svg class="ui-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
+
 const App = {
     data: {
         profile: { name: '' },
@@ -342,7 +353,7 @@ const App = {
         const removeButton = document.createElement('button');
         removeButton.type = 'button';
         removeButton.className = 'remove-btn';
-        removeButton.textContent = '✕';
+        removeButton.innerHTML = iconSVG('close');
         removeButton.setAttribute('aria-label', 'Remove social media account');
         removeButton.addEventListener('click', () => item.remove());
 
@@ -396,7 +407,7 @@ const App = {
                 <input type="text" class="${type}-input" placeholder="${safePlaceholder}">
             </div>
             <button type="button" class="remove-btn" aria-label="Remove"
-                onclick="document.getElementById('item-${id}').remove()">✕</button>
+                onclick="document.getElementById('item-${id}').remove()">${iconSVG('close')}</button>
         `;
 
         list.appendChild(div);
@@ -419,7 +430,7 @@ const App = {
                     <input type="text" class="qa-a" placeholder="Answer">
                 </div>
                 <button type="button" class="remove-btn" aria-label="Remove"
-                    onclick="document.getElementById('qa-${id}').remove()">✕</button>
+                    onclick="document.getElementById('qa-${id}').remove()">${iconSVG('close')}</button>
             </div>
         `;
 
@@ -495,7 +506,7 @@ const App = {
             const remove = document.createElement('button');
             remove.type = 'button';
             remove.className = 'img-remove';
-            remove.textContent = '✕';
+            remove.innerHTML = iconSVG('close', 14);
             remove.setAttribute('aria-label', 'Remove image');
             remove.addEventListener('click', () => this.removeImage(image.id));
 
@@ -651,9 +662,8 @@ const App = {
 
         const favorite = !!capsule.favorite;
 
-        const statusText = status === 'unlocked'
-            ? '🔓 UNLOCKED'
-            : status === 'seal_broken' ? '⚠️ SEAL BROKEN' : '🔒 SEALED';
+        const statusText = status === 'unlocked' ? 'UNLOCKED' : status === 'seal_broken' ? 'SEAL BROKEN' : 'SEALED';
+        const statusIcon = status === 'unlocked' ? 'unlock' : status === 'seal_broken' ? 'alert' : 'lock';
 
         let extra = '';
 
@@ -669,7 +679,7 @@ const App = {
         const favoriteButton = document.createElement('button');
         favoriteButton.className = `fav-btn ${favorite ? 'active' : ''}`;
         favoriteButton.type = 'button';
-        favoriteButton.textContent = favorite ? '♥' : '♡';
+        favoriteButton.innerHTML = iconSVG('heart', 18);
         favoriteButton.setAttribute('aria-label', favorite ? 'Remove favorite' : 'Add favorite');
         favoriteButton.addEventListener('click', event => {
             event.stopPropagation();
@@ -678,7 +688,7 @@ const App = {
 
         const statusDiv = document.createElement('div');
         statusDiv.className = `card-status ${status === 'seal_broken' ? 'broken' : status}`;
-        statusDiv.innerHTML = `<span>${statusText}</span>`;
+        statusDiv.innerHTML = `${iconSVG(statusIcon, 14)}<span>${statusText}</span>`;
 
         const title = document.createElement('h3');
         title.textContent = capsule.title || 'Untitled capsule';
@@ -767,8 +777,6 @@ const App = {
             const item = document.createElement('div');
             item.className = `timeline-item theme-${capsule.theme || 'paper'} ${status !== 'sealed' ? 'unlocked' : ''}`;
 
-            const icon = status === 'sealed' ? '🔒' : status === 'seal_broken' ? '⚠️' : '🔓';
-
             let text = `Unlocks ${this.formatDate(capsule.unlockAt)}`;
 
             if (status === 'seal_broken') {
@@ -789,7 +797,7 @@ const App = {
 
             const strong = document.createElement('strong');
             strong.textContent = capsule.title || 'Untitled capsule';
-            card.append(strong, document.createTextNode(` ${icon}`));
+            card.append(strong);
 
             const statusLabel = document.createElement('div');
             statusLabel.className = `tl-status tl-status--${status === 'seal_broken' ? 'broken' : status}`;
@@ -1155,7 +1163,7 @@ const App = {
 
         if (newlyUnlocked) {
             this.saveData();
-            this.showToast(`🔓 ${newlyUnlocked} capsule(s) just unlocked!`);
+            this.showToast(`${newlyUnlocked} capsule(s) just unlocked!`);
             this.refreshCurrentView();
         }
     },
